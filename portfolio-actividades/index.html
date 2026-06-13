@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio de actividades interactivas de Matemáticas creadas durante el curso académico." />
+  <title>Portfolio de Actividades Interactivas de Matemáticas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       CABECERA / PORTADA INICIAL
+       ============================================================ -->
+  <header class="hero" id="inicio">
+    <div class="hero__inner">
+      <h1 class="hero__titulo">Portfolio de actividades interactivas de Matemáticas</h1>
+      <p class="hero__subtitulo">Materiales creados durante el curso académico</p>
+      <p class="hero__descripcion">
+        Esta web recoge una selección de actividades interactivas de Matemáticas
+        creadas para trabajar distintos contenidos en el aula. Los materiales están
+        pensados para practicar, repasar y reforzar aprendizajes de forma visual y dinámica.
+      </p>
+      <p class="hero__descripcion">
+        El portfolio también muestra mi evolución en el diseño de actividades interactivas de
+        Matemáticas con apoyo de inteligencia artificial, desde propuestas iniciales hasta recursos
+        más completos, reutilizables y adaptados al aula.
+      </p>
+      <p class="hero__autor">Portfolio de Sergio Jodral Estepa · Profesor de Matemáticas en el IES Marqués de Comares</p>
+      <a href="#actividades" class="btn btn--primario">Ver actividades</a>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       SECCIÓN DE RESUMEN
+       Tres tarjetas informativas + contador automático de actividades
+       ============================================================ -->
+  <section class="resumen" id="resumen">
+    <div class="contenedor">
+
+      <!-- Contador automático de actividades -->
+      <!-- Este número se actualiza automáticamente desde script.js -->
+      <div class="resumen__contador">
+        <span id="contador-actividades" class="contador__numero">0</span>
+        <span class="contador__texto">actividades en el portfolio</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECCIÓN DE ACTIVIDADES
+       Incluye filtros + galería de tarjetas
+       ============================================================ -->
+  <section class="actividades" id="actividades">
+    <div class="contenedor">
+
+      <h2 class="seccion__titulo">Actividades</h2>
+      <p class="seccion__subtitulo">Explora los materiales por nivel educativo o por contenido matemático.</p>
+
+      <!-- ----------------------------------------------------------
+           FILTROS
+           Los valores de data-filtro deben coincidir exactamente
+           con las etiquetas que uses en el array de actividades
+           ---------------------------------------------------------- -->
+      <div class="filtros" id="filtros" role="group" aria-label="Filtros de actividades">
+
+        <!-- Filtro por defecto: muestra todas las actividades -->
+        <button class="filtro activo" data-filtro="todas">Todas</button>
+
+        <!-- Filtros por nivel educativo -->
+        <button class="filtro" data-filtro="1º ESO">1º ESO</button>
+        <button class="filtro" data-filtro="2º ESO">2º ESO</button>
+        <button class="filtro" data-filtro="3º ESO">3º ESO</button>
+        <button class="filtro" data-filtro="4º ESO">4º ESO</button>
+        <button class="filtro" data-filtro="Primaria">Primaria</button>
+
+        <!-- Filtros por contenido matemático -->
+        <button class="filtro" data-filtro="Álgebra">Álgebra</button>
+        <button class="filtro" data-filtro="Geometría">Geometría</button>
+        <button class="filtro" data-filtro="Funciones">Funciones</button>
+        <button class="filtro" data-filtro="Números">Números</button>
+        <button class="filtro" data-filtro="Juegos / Repaso">Juegos / Repaso</button>
+
+      </div>
+
+      <!-- ----------------------------------------------------------
+           GALERÍA DE TARJETAS
+           Las tarjetas se generan dinámicamente desde script.js.
+           Si el array está vacío, se muestra el mensaje de abajo.
+           ---------------------------------------------------------- -->
+      <div class="galeria" id="galeria">
+        <!-- Las tarjetas se insertan aquí automáticamente por JavaScript -->
+      </div>
+
+      <!-- Mensaje que aparece cuando no hay actividades todavía -->
+      <!-- Se controla su visibilidad desde script.js -->
+      <div class="galeria__vacia" id="mensaje-vacio">
+        <p class="galeria__vacia-titulo">Todavía no hay actividades añadidas al portfolio.</p>
+        <p class="galeria__vacia-texto">
+          Próximamente se incorporarán materiales interactivos creados durante el curso académico.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECCIÓN FINAL / CIERRE
+       ============================================================ -->
+  <footer class="cierre" id="cierre">
+    <div class="contenedor">
+      <p class="cierre__texto">
+        Este portfolio recoge una muestra del material interactivo creado durante el curso académico.
+        Las actividades están pensadas para su uso en el aula y pueden adaptarse a distintos niveles,
+        contenidos y necesidades del alumnado.
+      </p>
+      <p class="cierre__autor">Sergio Jodral Estepa · Profesor de Matemáticas · IES Marqués de Comares</p>
+      <!-- Botón para volver al inicio de la página -->
+      <button class="btn btn--secundario" id="btn-volver-arriba" aria-label="Volver arriba">
+        ↑ Volver arriba
+      </button>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       SCRIPT PRINCIPAL
+       ============================================================ -->
+  <script src="script.js"></script>
+
+</body>
+</html>

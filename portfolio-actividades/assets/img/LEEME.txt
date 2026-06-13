@@ -1,0 +1,3 @@
+Carpeta para imágenes del portfolio.
+
+Puedes guardar aquí las capturas o thumbnails de tus actividades.
