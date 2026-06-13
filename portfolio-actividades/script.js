@@ -599,9 +599,84 @@ const actividades = [
 
 ];  /* ← Fin del array. No borres este corchete. */
 
+// Estado de interfaz: filtro y orden seleccionados
+let filtroActivo = 'todas';
+let ordenActivo = 'antigua';
+
 
 /* ================================================================
-   2. RENDERIZAR GALERÍA
+   2.1 UTILIDADES DE FECHA + APLICAR FILTRO/ORDEN
+   ================================================================ */
+
+function obtenerMesNumero(nombreMes) {
+  const meses = {
+    enero: 0,
+    febrero: 1,
+    marzo: 2,
+    abril: 3,
+    mayo: 4,
+    junio: 5,
+    julio: 6,
+    agosto: 7,
+    septiembre: 8,
+    octubre: 9,
+    noviembre: 10,
+    diciembre: 11
+  };
+
+  return meses[nombreMes.toLowerCase()];
+}
+
+function convertirFechaATimestamp(textoFecha) {
+  if (!textoFecha) {
+    return 0;
+  }
+
+  // Formato esperado: "8 de junio de 2026"
+  const patron = /^(\d{1,2})\s+de\s+([a-zA-ZáéíóúÁÉÍÓÚñÑ]+)\s+de\s+(\d{4})$/;
+  const coincidencia = textoFecha.trim().match(patron);
+
+  if (coincidencia) {
+    const dia = parseInt(coincidencia[1], 10);
+    const mes = obtenerMesNumero(coincidencia[2]);
+    const anio = parseInt(coincidencia[3], 10);
+
+    if (typeof mes === 'number') {
+      return new Date(anio, mes, dia).getTime();
+    }
+  }
+
+  // Si el formato no coincide, intenta parseo nativo como respaldo
+  const respaldo = new Date(textoFecha).getTime();
+  return Number.isNaN(respaldo) ? 0 : respaldo;
+}
+
+function aplicarFiltroYOrden() {
+  const listaFiltrada = filtroActivo === 'todas'
+    ? actividades.slice()
+    : actividades.filter(function (actividad) {
+      return actividad.etiquetas.some(function (etiqueta) {
+        return etiqueta === filtroActivo;
+      });
+    });
+
+  listaFiltrada.sort(function (a, b) {
+    const fechaA = convertirFechaATimestamp(a.fecha);
+    const fechaB = convertirFechaATimestamp(b.fecha);
+
+    if (ordenActivo === 'antigua') {
+      return fechaA - fechaB;
+    }
+
+    return fechaB - fechaA;
+  });
+
+  renderizarGaleria(listaFiltrada);
+}
+
+
+/* ================================================================
+   3. RENDERIZAR GALERÍA
    Genera una tarjeta HTML por cada actividad del array.
    ================================================================ */
 
@@ -692,7 +767,7 @@ function renderizarGaleria(lista) {
 
 
 /* ================================================================
-   3. ACTUALIZAR CONTADOR
+  4. ACTUALIZAR CONTADOR
    Muestra el número total de actividades del array en el DOM.
    Se ejecuta siempre con el total real (no con el filtrado).
    ================================================================ */
@@ -706,7 +781,7 @@ function actualizarContador() {
 
 
 /* ================================================================
-   4. SISTEMA DE FILTROS
+  5. SISTEMA DE FILTROS
    Al pulsar un botón de filtro, muestra solo las actividades
    cuyas etiquetas incluyan el valor del filtro seleccionado.
    ================================================================ */
@@ -726,20 +801,8 @@ function inicializarFiltros() {
       // Activar el botón pulsado
       boton.classList.add('activo');
 
-      const filtroSeleccionado = boton.getAttribute('data-filtro');
-
-      // Filtrar o mostrar todas
-      if (filtroSeleccionado === 'todas') {
-        renderizarGaleria(actividades);
-      } else {
-        const actividadesFiltradas = actividades.filter(function (actividad) {
-          // Comprobar si alguna etiqueta coincide con el filtro seleccionado
-          return actividad.etiquetas.some(function (etiqueta) {
-            return etiqueta === filtroSeleccionado;
-          });
-        });
-        renderizarGaleria(actividadesFiltradas);
-      }
+      filtroActivo = boton.getAttribute('data-filtro');
+      aplicarFiltroYOrden();
 
     });
   });
@@ -747,7 +810,25 @@ function inicializarFiltros() {
 
 
 /* ================================================================
-   5. MENSAJE DE ESTADO VACÍO
+   6. SISTEMA DE ORDEN
+   Permite ordenar de más reciente a más antigua o al contrario.
+   ================================================================ */
+
+function inicializarOrden() {
+  const selector = document.getElementById('orden-fecha');
+  if (!selector) {
+    return;
+  }
+
+  selector.addEventListener('change', function () {
+    ordenActivo = selector.value;
+    aplicarFiltroYOrden();
+  });
+}
+
+
+/* ================================================================
+   7. MENSAJE DE ESTADO VACÍO
    Muestra u oculta el bloque "sin actividades" según corresponda.
    ================================================================ */
 
@@ -763,7 +844,7 @@ function mostrarMensajeVacio(mostrar) {
 
 
 /* ================================================================
-   6. BOTÓN "VOLVER ARRIBA"
+  8. BOTÓN "VOLVER ARRIBA"
    Al pulsar el botón del footer, hace scroll suave hasta el inicio.
    ================================================================ */
 
@@ -778,20 +859,23 @@ function inicializarBotonVolver() {
 
 
 /* ================================================================
-   7. INICIALIZACIÓN
+  9. INICIALIZACIÓN
    Se ejecuta cuando el DOM está completamente cargado.
    ================================================================ */
 
 document.addEventListener('DOMContentLoaded', function () {
 
-  // Mostrar las actividades del array (vacío por ahora)
-  renderizarGaleria(actividades);
+  // Mostrar actividades aplicando filtro y orden iniciales
+  aplicarFiltroYOrden();
 
   // Actualizar el contador con el total de actividades
   actualizarContador();
 
   // Activar el sistema de filtros
   inicializarFiltros();
+
+  // Activar selector de orden por fecha
+  inicializarOrden();
 
   // Activar el botón de volver arriba
   inicializarBotonVolver();

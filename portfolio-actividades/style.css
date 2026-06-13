@@ -398,6 +398,36 @@ a {
   color: #ffffff;
 }
 
+/* Selector de orden por fecha */
+.orden {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--espacio-xs);
+  margin-bottom: var(--espacio-lg);
+}
+
+.orden__label {
+  font-size: 0.92rem;
+  color: var(--color-texto-suave);
+  font-weight: 600;
+}
+
+.orden__select {
+  border: 1.5px solid var(--color-borde);
+  border-radius: var(--radio-sm);
+  padding: 0.45rem 0.7rem;
+  font-size: 0.9rem;
+  color: var(--color-texto);
+  background-color: #ffffff;
+}
+
+.orden__select:focus-visible {
+  outline: 2px solid rgba(37, 99, 235, 0.25);
+  outline-offset: 1px;
+  border-color: var(--color-primario);
+}
+
 
 /* ----------------------------------------------------------------
    7. TARJETA DE ACTIVIDAD
